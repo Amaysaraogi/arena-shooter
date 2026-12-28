@@ -1,3 +1,6 @@
+import java.awt.Color;
+import java.awt.Font;
+import java.awt.FontMetrics;
 import java.awt.Graphics2D;
 import java.util.ArrayList;
 import java.util.List;
@@ -22,11 +25,36 @@ public class Game {
     }
 
     public void update(double dt) {
-        // TODO: dispatch on state; when PLAYING, update entities, spawn, collide, cleanup
+        switch (state) {
+            case TITLE:
+                break;
+            case PLAYING:
+                // TODO: update entities, spawn, collide, cleanup
+                break;
+            case PAUSED:
+                break;
+            case GAME_OVER:
+                break;
+        }
     }
 
     public void draw(Graphics2D g) {
-        // TODO: dispatch on state; draw world, HUD, or menu screens
+        // Arena background
+        g.setColor(new Color(30, 30, 36));
+        g.fillRect(0, 0, Constants.WINDOW_WIDTH, Constants.WINDOW_HEIGHT);
+
+        switch (state) {
+            case TITLE:
+                drawCenteredText(g, "ARENA SURVIVAL SHOOTER", 40, Constants.WINDOW_HEIGHT / 2);
+                break;
+            case PLAYING:
+                // TODO: draw world and HUD
+                break;
+            case PAUSED:
+                break;
+            case GAME_OVER:
+                break;
+        }
     }
 
     public void addBullet(Bullet bullet) {
@@ -47,5 +75,13 @@ public class Game {
 
     private void drawHud(Graphics2D g) {
         // TODO: health, score, wave
+    }
+
+    private void drawCenteredText(Graphics2D g, String text, int size, int centerY) {
+        g.setColor(Color.WHITE);
+        g.setFont(new Font("SansSerif", Font.BOLD, size));
+        FontMetrics fm = g.getFontMetrics();
+        int x = (Constants.WINDOW_WIDTH - fm.stringWidth(text)) / 2;
+        g.drawString(text, x, centerY);
     }
 }

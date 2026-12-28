@@ -1,8 +1,8 @@
 /** Central place for tuning numbers. Fill in values as you build each feature. */
 public final class Constants {
-    public static final int WINDOW_WIDTH = 0;          // TODO
-    public static final int WINDOW_HEIGHT = 0;         // TODO
-    public static final int TARGET_FPS = 0;            // TODO
+    public static final int WINDOW_WIDTH = 960;
+    public static final int WINDOW_HEIGHT = 640;
+    public static final int TARGET_FPS = 60;
 
     public static final double PLAYER_SPEED = 0;       // TODO
     public static final int PLAYER_MAX_HEALTH = 0;     // TODO
