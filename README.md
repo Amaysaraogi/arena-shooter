@@ -1,3 +1,9 @@
 # Arena Survival Shooter
 
-TODO: description, controls, how to build and run, screenshots.
+A 2D top-down arena survival shooter written in Java (Swing).
+
+## Build and run
+    make run
+
+## Status
+Work in progress.
