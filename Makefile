@@ -1,20 +1,13 @@
-JAVAC = javac
-JAVA = java
 SRC_DIR = src
-OUT_DIR = out
-MAIN = Main
+BIN_DIR = bin
 SOURCES = $(wildcard $(SRC_DIR)/*.java)
 
-all: $(OUT_DIR)
-	$(JAVAC) -d $(OUT_DIR) $(SOURCES)
-
-$(OUT_DIR):
-	mkdir -p $(OUT_DIR)
+all:
+	mkdir -p $(BIN_DIR)
+	javac -d $(BIN_DIR) $(SOURCES)
 
 run: all
-	$(JAVA) -cp $(OUT_DIR) $(MAIN)
+	java -cp $(BIN_DIR) Main
 
 clean:
-	rm -rf $(OUT_DIR)
-
-.PHONY: all run clean
+	/bin/rm -f $(BIN_DIR)
