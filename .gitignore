@@ -1,5 +1,6 @@
-out/
-*.class
-.DS_Store
 bin/
+*.class
+.idea/
 .vscode/
+*.iml
+.DS_Store
