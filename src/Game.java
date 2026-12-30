@@ -21,15 +21,26 @@ public class Game {
     }
 
     public void startNewGame() {
-        // TODO: reset player, lists, score, wave; set state to PLAYING
+        player = new Player(Constants.WINDOW_WIDTH / 2.0, Constants.WINDOW_HEIGHT / 2.0, input);
+        enemies.clear();
+        bullets.clear();
+        score = 0;
+        wave = 1;
+        spawnTimer = 0;
+        state = GameState.PLAYING;
     }
 
     public void update(double dt) {
         switch (state) {
             case TITLE:
+                if (input.enterPressed) {
+                    input.enterPressed = false;
+                    startNewGame();
+                }
                 break;
             case PLAYING:
-                // TODO: update entities, spawn, collide, cleanup
+                player.update(dt);
+                // TODO: spawn, collide, cleanup
                 break;
             case PAUSED:
                 break;
@@ -46,9 +57,11 @@ public class Game {
         switch (state) {
             case TITLE:
                 drawCenteredText(g, "ARENA SURVIVAL SHOOTER", 40, Constants.WINDOW_HEIGHT / 2);
+                drawCenteredText(g, "Press ENTER to start", 20, Constants.WINDOW_HEIGHT / 2 + 40);
                 break;
             case PLAYING:
-                // TODO: draw world and HUD
+                player.draw(g);
+                // TODO: draw other entities and HUD
                 break;
             case PAUSED:
                 break;

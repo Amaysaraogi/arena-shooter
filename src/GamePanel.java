@@ -4,6 +4,8 @@ import java.awt.Font;
 import java.awt.Graphics;
 import java.awt.Graphics2D;
 import java.awt.RenderingHints;
+import java.awt.event.FocusAdapter;
+import java.awt.event.FocusEvent;
 import javax.swing.JPanel;
 
 /** Swing panel that runs the game loop and renders the Game. */
@@ -20,9 +22,16 @@ public class GamePanel extends JPanel implements Runnable {
         addKeyListener(input);
         addMouseListener(input);
         addMouseMotionListener(input);
+        addFocusListener(new FocusAdapter() {
+            @Override
+            public void focusLost(FocusEvent e) {
+                input.reset();
+            }
+        });
     }
 
     public void start() {
+        requestFocusInWindow();
         running = true;
         gameThread = new Thread(this, "game-loop");
         gameThread.start();

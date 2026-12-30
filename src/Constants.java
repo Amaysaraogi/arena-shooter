@@ -4,8 +4,9 @@ public final class Constants {
     public static final int WINDOW_HEIGHT = 640;
     public static final int TARGET_FPS = 60;
 
-    public static final double PLAYER_SPEED = 0;       // TODO
-    public static final int PLAYER_MAX_HEALTH = 0;     // TODO
+    public static final double PLAYER_SPEED = 260;     // pixels per second
+    public static final double PLAYER_RADIUS = 18;
+    public static final int PLAYER_MAX_HEALTH = 100;
     public static final double PLAYER_SHOOT_COOLDOWN = 0; // TODO
 
     public static final double BULLET_SPEED = 0;       // TODO
