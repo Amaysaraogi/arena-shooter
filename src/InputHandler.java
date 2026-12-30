@@ -10,8 +10,10 @@ public class InputHandler extends MouseAdapter implements KeyListener {
     public volatile boolean left;
     public volatile boolean right;
     public volatile boolean shooting;
-    public volatile int mouseX;
-    public volatile int mouseY;
+
+    // Start the cursor to the right of the player so the first frame doesn't aim at the corner
+    public volatile int mouseX = Constants.WINDOW_WIDTH / 2 + 100;
+    public volatile int mouseY = Constants.WINDOW_HEIGHT / 2;
 
     /** One-shot flag: set when Enter is pressed, cleared by whoever consumes it. */
     public volatile boolean enterPressed;
@@ -93,11 +95,13 @@ public class InputHandler extends MouseAdapter implements KeyListener {
 
     @Override
     public void mouseMoved(MouseEvent e) {
-        // TODO: track mouse position
+        mouseX = e.getX();
+        mouseY = e.getY();
     }
 
     @Override
     public void mouseDragged(MouseEvent e) {
-        // TODO: track mouse position while button held
+        mouseX = e.getX();
+        mouseY = e.getY();
     }
 }

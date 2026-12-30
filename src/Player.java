@@ -1,5 +1,6 @@
 import java.awt.Color;
 import java.awt.Graphics2D;
+import java.awt.geom.AffineTransform;
 
 public class Player extends Entity {
     private int health;
@@ -41,6 +42,9 @@ public class Player extends Entity {
         x = Math.max(radius, Math.min(Constants.WINDOW_WIDTH - radius, x));
         y = Math.max(radius, Math.min(Constants.WINDOW_HEIGHT - radius, y));
 
+        // Aim at the mouse: angle of the vector from the player to the cursor
+        aimAngle = Math.atan2(input.mouseY - y, input.mouseX - x);
+
         // TODO: tick cooldown
     }
 
@@ -50,11 +54,22 @@ public class Player extends Entity {
         int left = (int) (x - radius);
         int top = (int) (y - radius);
 
+        // Barrel: draw in a rotated coordinate system centered on the player
+        AffineTransform saved = g.getTransform();
+        g.translate(x, y);
+        g.rotate(aimAngle);
+        int barrelLength = (int) radius + 14;
+        g.setColor(new Color(200, 200, 210));
+        g.fillRect(0, -4, barrelLength, 8);
+        g.setColor(Color.WHITE);
+        g.drawRect(0, -4, barrelLength, 8);
+        g.setTransform(saved);   // undo the rotation so nothing else gets rotated
+
+        // Body drawn after the barrel so it covers the barrel's base
         g.setColor(new Color(80, 170, 255));
         g.fillOval(left, top, d, d);
         g.setColor(Color.WHITE);
         g.drawOval(left, top, d, d);
-        // TODO: rotate toward aimAngle
     }
 
     public void shoot(Game game) {
